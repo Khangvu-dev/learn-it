@@ -1,12 +1,16 @@
-weight = float(input("Nhap can nang (kg): "))
-height = float(input("Nhap chieu cao (m): "))
-bmi = round((weight) / (height) ** 2, 2) 
-print(f"Chi so BMI cua ban la {bmi}")
-if bmi < 18.5:
-    print("Gay")
-elif bmi < 25:
-    print("Binh thuong")
-elif bmi < 30:
-    print("Thua can")
+def calculate_bmi(weight, height):
+    bmi = round(weight / height ** 2, 2)
+    return bmi
+
+weight = float(input("Weight (kg): "))
+height = float(input("Height (m): "))
+
+result = calculate_bmi(weight, height)
+print(f"Your BMI: {result}")
+
+if result < 18.5:
+    print("Underweight")
+elif result < 25:
+    print("Normal")
 else:
-    print("Beo phi")
+    print("Fat")
